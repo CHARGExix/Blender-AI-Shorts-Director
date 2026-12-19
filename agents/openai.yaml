@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender VO Director"
+  short_description: "Time Blender effects and vertical shots to voice-over"
+  default_prompt: "Use $blender-vo-director to sync my scene to narration and check the vertical framing."
