@@ -1,29 +1,36 @@
 ---
 name: blender-vo-director
-description: Direct narrated Blender character shorts using existing rigs and voice-over. Use for Blender MCP connection checks, contact timing, detachable parts, reversible skeletal growth, slow-motion sparks, masked dialogue, continuous vertical cameras, guide matching and occlusion fixes. Supports shot planning when no scene is available.
+description: Turn a voice-over alone into an asset request and a finished Blender explainer. Use for narrated 3D shorts, Zack D. Films-inspired pacing, model or base motion selection, automatic production after assets arrive, Blender MCP, continuous vertical camera work, effects, QA and video export across subjects.
 ---
 
-# Blender VO Director
+# Blender AI Shorts Director
 
-Work from the user's scene, audio, framing guide and motion reference. Match the requested shot. Apply these defaults for a narrated vertical short unless the brief says otherwise.
+Start with whatever the user supplies, even a single audio file. For a full production request own the planning and Blender work. A request for advice or a list alone ends with that deliverable. Never require a script, storyboard, hero character or technical settings when the recording supplies enough direction.
 
-## Establish the scene
+## 1 · Listen and decide what is needed
 
-1. Use the host's Blender integration, a trusted local Blender Python session, or an authorized working copy in background mode. If a connection fails, follow [connection and recovery](references/connection.md). A planning question needs no scene edits.
-2. Confirm the file, scene, active camera, playback state, frame range, FPS divided by FPS base, pixel aspect, resolution, VO offset and retiming. Identify rigs, mesh children, constraints, shared actions, existing visibility curves, camera markers and focus drivers. Verify which objects actually render. Do not infer the target from a file name alone.
-3. Preserve a recoverable version before changes. Keep original actions, NLA timing, shape keys and parents intact. Use independent effect roots, evaluated copies, additive controls or copied actions with matching slots. Work in one small batch at a time, especially after a crash. Never run competing edits against the same Blender process.
+Read [VO planning](references/planning.md). Listen through once for meaning, then locate stressed words, actions, breaths and reversals. Choose an original visual demonstration of each idea. Follow the mechanism or subject that explains the line. Do not reuse the sample plots or timings. Read the relevant rows in [shot design](references/subjects.md).
 
-## Direct the beats
+If Blender is accessible, inventory the intended file and available assets before requesting anything. Do planning even if Blender is offline. Write a project-local vo-plan.json and generate the brief using [production helpers](references/production.md) when file access is available. Otherwise keep the same fields in conversation.
 
-- Listen to the supplied track. Scrub short windows around the words, breaths and punchline. Read sequence strip trims and speed. Use [the toolkit](references/toolkit.md) for cue conversion. When audio is unavailable, label estimates and avoid claiming sync.
-- Make a short cue sheet with source seconds, scene frame, actor, action, camera target and completion deadline. Honor explicit contact frames. Inspect actual blade or prop contact on the evaluated rig. Keep both times if the narration describes an action already underway.
-- If asked which base animation to import, specify body acting, stance, prop grip, contact side, recovery or fall, eyeline, root motion, rig compatibility and required duration. Leave detachable and procedural effects for separate layers.
-- For stylized separation, flight, regrowth, slow motion, sparks and comedy acting use [effect recipes](references/effects.md). Fit the sequence to the supplied assets. Finish each effect before the next narrative beat when requested.
+Lead the response with these three short sections in order.
 
-## Frame, validate and deliver
+1. **Models to bring** — exact count, identifying features, moving parts, rig needs, useful search phrase and accepted format. Say “None” if appropriate.
+2. **Base animations to bring** — actor, searchable movement, duration, key pose and timing, direction, contact, root travel and rig match. Say “None” for procedural motion.
+3. **I’ll build in Blender** — key scenes and effects with times. Distinguish existing and optional assets. Give one simple handoff instruction if anything is missing.
 
-- Follow [camera and visibility](references/camera.md) for every shot change. Preserve continuous motion when requested. Fill the user's actual guide with the active subject and protect captions. A centered ray alone cannot measure headroom.
-- Inspect low-cost previews at transitions and extremes. Audit the affected range and neighboring frames. Check the original animation at unchanged landmarks, attachment continuity, contacts, ground clearance, timing, unwanted blockers, camera switches and disappearing meshes.
-- Save only the intended edit to the agreed file or a clearly named version. Confirm the save result and backup. Report changed ranges, assumptions, checks and remaining limitations. Distinguish geometric checks, viewport checks and final renders.
+If external assets are genuinely needed, prepare independent work within scope, then wait for those items. Do not ask the user to animate props, design cameras, arrange shots or provide the same information twice. If nothing is missing and production is requested, continue immediately.
 
-The Python helpers implement timing, projection, ray sampling, trajectories, growth keys and spark generation. Rig mapping, mesh separation, acting and camera key placement require scene-specific agent decisions.
+## 2 · Resume when assets arrive
+
+Treat “ready”, “imported”, a folder, or a newly populated scene as a cue to resume. Recover the plan, compare the actual assets to their IDs, inspect scale, bones, orientation, materials, action slots, contact landmarks and source frame rates. Match by geometry and performance as well as names. Import supplied files when needed. Retarget or adapt reasonable mismatches yourself. Request a replacement only for a specific unresolvable gap.
+
+Follow [connection and recovery](references/connection.md). Confirm active file and scene. Preserve a version before editing. Keep existing actions, user timing, NLA strips and cameras recoverable. Use a dedicated collection and separate effect controls. Work sequentially, in small checkpoints. Never run simultaneous writes to Blender.
+
+## 3 · Produce the short
+
+Follow [production](references/production.md) through delivery. Use Blender tools to execute the scene-specific work. Helpers are building blocks. Creating a plan, markers or an empty camera alone is insufficient. Construct missing simple assets, environments and materials. Animate performances, interactions, procedural motion and explanatory layers. Light the subject, stage the camera and sync the audio. Use [effect recipes](references/effects.md) only where relevant.
+
+Default to a continuous, readable 9:16 shot with purposeful scale changes. Keep an explanatory subject visible throughout. Apply [camera checks](references/camera.md), including the top guide, captions and foreground blockers. Protect the user's original performance. Prioritize the user's references and settings over defaults.
+
+Finish with the saved scene and checked preview. For a requested finished video render, mux and verify the video too. Distinguish actual work, estimates, proxies, preview and final output. If a capability is missing, name the blocker and deliver any usable work already completed.

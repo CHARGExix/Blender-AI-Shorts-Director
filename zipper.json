@@ -1,0 +1,58 @@
+{
+  "title": "How a zipper closes",
+  "timing": "estimated",
+  "duration": 6,
+  "assets": [
+    {
+      "id": "teeth",
+      "kind": "model",
+      "source": "build",
+      "name": "Interlocking teeth",
+      "spec": "Two offset rows of beveled repeating pieces on flexible tapes."
+    },
+    {
+      "id": "slider",
+      "kind": "model",
+      "source": "build",
+      "name": "Slider",
+      "spec": "Open wedge with transparent top for the insert."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 2,
+      "cue": "Two rows",
+      "action": "Show the staggered teeth.",
+      "focus": "teeth",
+      "uses": [
+        "teeth",
+        "slider"
+      ],
+      "camera": "Track along the opening."
+    },
+    {
+      "start": 2,
+      "end": 5,
+      "cue": "The slider",
+      "action": "Pull the wedge and converge teeth behind it.",
+      "focus": "slider",
+      "uses": [
+        "slider",
+        "teeth"
+      ],
+      "camera": "Orbit toward the transparent top."
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "cue": "Locked",
+      "action": "Hold the linked row.",
+      "focus": "teeth",
+      "uses": [
+        "teeth"
+      ],
+      "camera": "Ease into a macro close-up."
+    }
+  ]
+}

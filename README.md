@@ -1,97 +1,47 @@
 # Blender AI Shorts Director
 
-**Turn a voice-over and a rigged Blender scene into a tightly framed 9:16 short.**
+**Start with a voice-over. Get a short list of models and animation clips. Bring those assets and let your agent direct the Blender production.**
 
-Blender AI Shorts Director is an installable AI agent skill for narrated 3D explainers. It helps an agent time action to speech, layer effects over your existing animation, and keep the subject in frame through a continuous camera move.
+An Agent Skill for original, fast-paced 3D explainers inspired by the pacing of Zack D. Films. Works with character stories, machines, science, sports, nature, history, scale comparisons and other narrated topics. Independent project with no affiliation to Zack D. Films.
 
-The installed skill name is **`blender-vo-director`**. Its Python helpers have been tested in Blender 5.2 and 5.3.
+## Try it
 
-## Try it on a shot
+Attach a voice-over and send this prompt to an audio-capable agent with Blender access.
 
-> Use $blender-vo-director on the open Blender scene. Keep my base animation and the impact at frame 53. Follow the helmet as it flies off, bounces, and settles. Use one continuous camera move. Keep the helmet just below the top of my red guide and leave room for captions. Check frames 70–90 for anyone blocking the lens.
+> Use $blender-vo-director. Listen to this VO and tell me only which models and base animations I need to bring. Build everything else in Blender once you have the assets. Keep the camera continuous, fill the vertical guide, and deliver the saved scene and finished video.
 
-## What you can do
+When your assets are available, say **“Ready, I imported them”** or give the agent the folder. The agent checks what is there and resumes from the saved shot plan. If the scene can be built procedurally, the agent can proceed with no asset handoff.
 
-| Goal | How the skill helps |
-| --- | --- |
-| Sync action to narration | Map spoken cues to frames using scene FPS, audio offset, and playback speed. Compare the spoken beat with the actual prop contact. |
-| Preserve a performance | Keep the original rig and fall intact while a separate piece tumbles, bounces, and settles. |
-| Build a reveal | Grow a skeleton, trace nerves, add muscle layers, then retract them in reverse order on cue. |
-| Show an impact in slow motion | Follow the detail on the original body, time a burst of sparks, and ease back into the shot. |
-| Frame a vertical video | Measure the visible subject against a screenshot guide and adjust the lens and framing for captions and interface overlays. |
-| Catch blocked frames | Sample what the camera sees across a frame range and identify foreground objects that cross the lens. |
+| Example narration | What you might supply | What the agent handles |
+| --- | --- | --- |
+| How does a zipper work? | No models or clips | Teeth, slider, transparent cutaway and macro tracking |
+| Why do athletes take a run-up? | Rigged athlete and running jump clip | Track, contact alignment, distance marks and comparison |
+| What happens inside a heart? | Detailed heart model for an accurate close-up | Layer reveals, flow paths, lighting and camera |
+| How big is a million? | No character or motion required | Instanced objects, counting and scale transitions |
 
-## Installation
+## Install or upgrade
 
-You need an agent that can read skill files. To edit a scene, the agent also needs access to Blender Python or a configured Blender MCP bridge. The bridge, character models, and voice-over are supplied separately.
+1. Extract the ZIP. Keep the folder named `blender-vo-director` with [SKILL.md](SKILL.md) directly inside. Rename the folder if using GitHub's source download.
+2. For Codex, place that folder in `~/.codex/skills/` or `%USERPROFILE%\.codex\skills\` on Windows. A custom CODEX_HOME uses its own skills directory. Back up any customized older copy before replacing it. The invocation name stays the same.
+3. Other Agent Skills hosts can use their own skills directory. Agents without an importer can read SKILL.md and its linked references. Start a fresh session.
 
-### Codex · all projects
+## Requirements and limits
 
-1. Download the ZIP and extract it. If you used GitHub’s **Code → Download ZIP**, rename the extracted folder to `blender-vo-director`.
-2. Copy that folder into the skills directory below. Check that `SKILL.md` sits directly inside `blender-vo-director`.
-3. Start a new Codex session and invoke `$blender-vo-director`.
+The agent interprets the recording, writes a plan, and performs scene-specific Blender work. It needs audio understanding or a transcription tool, access to files, and a working Blender Python or MCP connection for scene edits. A transcript can support provisional planning. This package contains no speech model, paid assets, Blender installation or MCP server. Complex assets and specialized motion may need to come from you. Final video delivery depends on available rendering and encoding resources.
 
-| System | Destination folder |
-| --- | --- |
-| Windows | `%USERPROFILE%\.codex\skills\blender-vo-director\` |
-| macOS / Linux | `~/.codex/skills/blender-vo-director/` |
+## Inside the skill
 
-If you set a custom `CODEX_HOME`, use its `skills` directory instead.
+- [VO planning](references/planning.md) and [subject-specific staging](references/subjects.md)
+- [Example plans for an athlete](examples/jump.json) and [a machine](examples/zipper.json)
+- [Production workflow and video export](references/production.md)
+- [Camera and visibility](references/camera.md), [effects](references/effects.md), [Python helpers](references/toolkit.md) and [connection recovery](references/connection.md)
 
-### Other agents
+## Test the helpers
 
-For hosts that support Agent Skills, install the folder in the host’s user-level skills directory. For other agents, provide the folder and ask the agent to read [SKILL.md](SKILL.md) and the relevant references. Invocation syntax varies by host.
-
-## First session
-
-1. **Open a working copy** of your scene. Provide the voice-over or a timestamped transcript, plus a screenshot of your framing guide if you have one.
-2. **Confirm the connection.** Ask the agent to report the active file, scene, FPS, camera, and current frame before editing. If the file is wrong or the bridge is offline, see [connection and recovery](references/connection.md).
-3. **Set the timing.** Name any fixed contact frames, the line that triggers each effect, and when the effect should disappear.
-4. **Review the shot.** Ask for previews at contact, landing, and the final pose. Check the frames between them for clipping, excess headroom, and obstructions.
-
-## More example prompts
-
-**Plan before importing animation**
-
-> Listen to the narration from the second character’s introduction. Give me a cue sheet and tell me which base motions to import, including stance, prop grip, fall direction, and duration. Leave the scene unchanged.
-
-**Time a reversible effect**
-
-> On “would it grow back?”, build the skeletal structure outward from the attachment point. Follow with nerves and muscle. On “neither,” retract those layers while the original body keeps falling. Finish before the next line.
-
-**Fix the camera without changing the acting**
-
-> At frame 265, the skull sits too low inside my guide. Bring the crown just below the top line, keep the chin above the captions, and ease the change into the surrounding frames. Check the whole move for cropping.
-
-## Python helpers
-
-[The toolkit](references/toolkit.md) explains how to call the functions in [director.py](scripts/director.py) from Blender.
-
-| Function | Output or change |
-| --- | --- |
-| `cues()` | Converts timestamps to scene frames and optionally adds timeline markers. |
-| `audit()` | Reports projected bounds, depth clipping, center hit, and sampled foreground objects. |
-| `fit()` | Suggests zoom and screen offsets for a target rectangle. |
-| `arc()` | Returns positions along a flight or bounce arc. |
-| `grow()` | Keys growth, hold, and retraction on an effect pivot. |
-| `sparks()` | Creates an animated burst using a supplied material. |
-
-Audio interpretation depends on your agent. The helpers take timestamps as input. Rig mapping, mesh separation, and camera key placement depend on the scene. A visibility sample can miss thin geometry or transparency, so check a preview before the final render.
-
-## Test the installation
-
-From the skill folder, run this command with Blender available on your PATH. It starts a separate background process with the factory scene.
+Run from the skill directory. The first command prints a sample asset brief. The Blender tests use disposable factory scenes. They check utilities, not the artistic quality of a generated film.
 
 ```sh
+python scripts/plan.py examples/jump.json
+blender --background --factory-startup --python-exit-code 1 --python scripts/test_production.py
 blender --background --factory-startup --python-exit-code 1 --python scripts/test_director.py
 ```
-
-A successful run prints `VO Director tests passed`.
-
-## Workflow guides
-
-- [Effect recipes and example beat sheet](references/effects.md)
-- [Camera framing and obstruction checks](references/camera.md)
-- [Blender connection and crash recovery](references/connection.md)
-- [Python helper examples](references/toolkit.md)
-

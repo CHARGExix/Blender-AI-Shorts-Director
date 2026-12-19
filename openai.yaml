@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender AI Shorts Director"
+  short_description: "Plan assets from a voice-over and build a Blender short"
+  default_prompt: "Use $blender-vo-director to listen to my voice-over, tell me which models and base motions to bring, then build the short in Blender when the assets are ready."

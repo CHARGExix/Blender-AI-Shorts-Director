@@ -1,0 +1,57 @@
+{
+  "title": "Why a runner jumps farther with a run-up",
+  "timing": "estimated",
+  "duration": 5,
+  "assets": [
+    {
+      "id": "runner",
+      "name": "Athlete",
+      "kind": "model",
+      "source": "bring",
+      "spec": "One skinned humanoid with shoes, full leg rig, FBX or native blend. Reuse across both views."
+    },
+    {
+      "id": "jump",
+      "name": "Running broad jump",
+      "kind": "motion",
+      "rig": "runner",
+      "source": "bring",
+      "seconds": 3,
+      "spec": "Search for running long jump landing. Same skeleton, forward root travel, left foot takeoff at about 1.2s, two-foot landing with recovery. Include handles."
+    },
+    {
+      "id": "ground",
+      "name": "Track and distance ticks",
+      "kind": "set",
+      "source": "build",
+      "spec": "Plane with lane marks and a procedural measuring scale."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 3,
+      "cue": "Run up",
+      "action": "Approach the line and jump.",
+      "focus": "runner",
+      "uses": [
+        "runner",
+        "jump",
+        "ground"
+      ],
+      "camera": "Side tracking shot with room ahead."
+    },
+    {
+      "start": 3,
+      "end": 5,
+      "cue": "Distance",
+      "action": "Freeze an evaluated copy at landing and draw the distance.",
+      "focus": "ground",
+      "uses": [
+        "runner",
+        "ground"
+      ],
+      "camera": "Pull up to reveal both marks."
+    }
+  ]
+}
